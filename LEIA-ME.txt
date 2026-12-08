@@ -1,0 +1,22 @@
+1. Importe schema.sql no MySQL (phpMyAdmin ou: mysql -u root -p < schema.sql)
+2. Ajuste usuário/senha em config.php
+3. Coloque a pasta no htdocs (XAMPP) ou rode: php -S localhost:8000
+4. Em "Minha conta" o usuário baixa os dados (CSV/JSON) e exclui a conta.
+5. (Opcional) abra /seed.php uma vez para criar dados fictícios (demo@diario.com / demo12345) e depois apague o arquivo
+Obs.: Bootstrap e Chart.js vêm de CDN, então é preciso internet.
+
+ÁREA DE ADMINISTRADOR
+- Banco novo: o schema.sql já inclui is_admin. Banco antigo: rode migracao_admin.sql.
+- Criar o administrador (pelo terminal): php criar_admin.php "Seu Nome" admin@exemplo.com SuaSenhaForte123
+- Acesse /admin_login.php. O administrador vê contas e contagens de uso, não o conteúdo dos registros.
+- Apague ou proteja criar_admin.php no servidor de produção.
+
+RELATÓRIOS DO ADMINISTRADOR
+- Banco antigo: rode também migracao_relatorios.sql (banco novo: o schema.sql já inclui tudo).
+- Em /admin_relatorios.php o administrador gera quantos relatórios quiser (período livre), vê, imprime e exclui.
+- "Dados de teste" cria contas fictícias (senha teste12345) para conferir o sistema; um botão remove tudo depois.
+
+ADMIN PADRÃO
+- Abra /instalar_admin.php uma vez: cria o usuário "admin" com senha "admin1234". Depois APAGUE o arquivo.
+- Login em /admin_login.php. Troque a senha antes de colocar o site online:
+  php criar_admin.php "Administrador" admin NovaSenhaForte123
